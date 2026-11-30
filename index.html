@@ -62,6 +62,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 
   /* إخفاء شارة نتليفاي نهائياً */
@@ -556,6 +557,177 @@ section.pad{padding:80px 0}
       box-sizing: border-box !important;
     }
   }
+  /* ===== قسم دليل المعالم القريبة والمسافات ===== */
+.landmarks-section {
+  padding: 70px 20px;
+  background-color: #f6f1ea;
+  direction: rtl;
+}
+
+.landmarks-container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.landmarks-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.landmarks-badge {
+  display: inline-block;
+  background-color: rgba(74, 59, 44, 0.08);
+  color: #4a3b2c;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.landmarks-header h2 {
+  color: #3e3226;
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.landmarks-header p {
+  color: #6e6256;
+  font-size: 1rem;
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.landmarks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 22px;
+}
+
+.landmark-card {
+  background: #ffffff;
+  border: 1px solid rgba(74, 59, 44, 0.1);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.landmark-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(62, 50, 38, 0.08);
+}
+
+.landmark-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.landmark-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background-color: #f6f1ea;
+  color: #4a3b2c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.landmark-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #fdf8f0;
+  color: #8c6230;
+  border: 1px solid rgba(140, 98, 48, 0.2);
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.landmark-card h3 {
+  color: #3e3226;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.landmark-card p {
+  color: #6e6256;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  background-color: #4a3b2c;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.nav-btn:hover {
+  background-color: #35291e;
+}
+/* ===== زر تبديل اللغة AR / EN ===== */
+.lang-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #f6f1ea;
+  color: #4a3b2c;
+  border: 1.5px solid rgba(74, 59, 44, 0.25);
+  padding: 8px 15px;
+  border-radius: 50px;
+  font-family: 'Alexandria', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lang-switch-btn:hover {
+  background-color: #4a3b2c;
+  color: #ffffff;
+  border-color: #4a3b2c;
+}
+
+/* ضبط الاتجاه عند التبديل للإنجليزية */
+html[dir="ltr"] body,
+html[dir="ltr"] .landmarks-section {
+  direction: ltr;
+  text-align: left;
+}
+
+html[dir="ltr"] .landmarks-header {
+  text-align: center;
+}
+html[dir="ltr"] select,
+html[dir="ltr"] option,
+html[dir="ltr"] input,
+html[dir="ltr"] textarea {
+  direction: ltr !important;
+  text-align: left !important;
+}
 </style>
 </head>
 <body>
@@ -575,7 +747,13 @@ section.pad{padding:80px 0}
       <a href="#booking">احجز الآن</a>
       <a href="#location">الموقع</a>
     </nav>
-    <a class="btn" href="#booking"> احجز إقامتك الآن</a>
+    <a class="btn" href="#booking"> احجز إقامتك الآن</a><button type="button" id="langToggleBtn" class="lang-switch-btn" onclick="toggleSiteLanguage()" aria-label="Switch Language">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+  </svg>
+  <span id="langBtnText">EN</span>
+</button>
   </div>
 </header>
 
@@ -806,7 +984,126 @@ section.pad{padding:80px 0}
       </form>
     </div>
   </section>
+<!-- قسم دليل المعالم القريبة والمسافات -->
+<section class="landmarks-section" id="nearby-landmarks">
+  <div class="landmarks-container">
+    <div class="landmarks-header">
+      <span class="landmarks-badge">موقع استراتيجي في قلب تريم</span>
+      <h2>دليل المعالم القريبة والمسافات</h2>
+      <p>انطلق بسهولة من موقعنا في الخط الدائري الدولي إلى أبرز المعالم التاريخية والمرافق الحيوية في تريم ووادي حضرموت</p>
+    </div>
 
+    <div class="landmarks-grid">
+      <!-- بطاقة 1 -->
+      <div class="landmark-card">
+        <div>
+          <div class="landmark-top">
+            <div class="landmark-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <span class="landmark-time">دقيقة واحدة • سيراً</span>
+          </div>
+          <h3>مستوصف الغناء ومطعم نجد</h3>
+          <p>خدمات طبية ومطاعم متكاملة ملاصقة لمبنى الشقق لتلبية احتياجاتك اليومية فوراً.</p>
+        </div>
+        <a href="https://www.google.com/maps/dir/?api=1&origin=16.051458,49.009028&destination=مستوصف+الغناء+تريم&travelmode=walking" target="_blank" rel="noopener" class="nav-btn">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+          ابدأ الملاحة
+        </a>
+      </div>
+
+      <!-- بطاقة 2 -->
+      <div class="landmark-card">
+        <div>
+          <div class="landmark-top">
+            <div class="landmark-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+            </div>
+            <span class="landmark-time">5 دقائق • بالسيارة</span>
+          </div>
+          <h3>سوق تريم المركزي</h3>
+          <p>الوجهة الرئيسية للتسوق، الصرافة، والمستلزمات العائلية والتجارية في وسط المدينة.</p>
+        </div>
+        <a href="https://www.google.com/maps/dir/?api=1&origin=16.051458,49.009028&destination=سوق+تريم+المركزي&travelmode=driving" target="_blank" rel="noopener" class="nav-btn">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+          ابدأ الملاحة
+        </a>
+      </div>
+
+      <!-- بطاقة 3 -->
+      <div class="landmark-card">
+        <div>
+          <div class="landmark-top">
+            <div class="landmark-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l7 4v14H5V7l7-4zM9 21v-6h6v6"/></svg>
+            </div>
+            <span class="landmark-time">5 دقائق • بالسيارة</span>
+          </div>
+          <h3>جامع المحضار التاريخي</h3>
+          <p>أشهر معالم تريم المعمارية بمنارته الطينية الشاهقة في قلب المدينة القديمة.</p>
+        </div>
+        <a href="https://www.google.com/maps/dir/?api=1&origin=16.051458,49.009028&destination=جامع+المحضار+تريم&travelmode=driving" target="_blank" rel="noopener" class="nav-btn">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+          ابدأ الملاحة
+        </a>
+      </div>
+
+      <!-- بطاقة 4 -->
+      <div class="landmark-card">
+        <div>
+          <div class="landmark-top">
+            <div class="landmark-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+            </div>
+            <span class="landmark-time">4 دقائق • بالسيارة</span>
+          </div>
+          <h3>قصر العشة التاريخي</h3>
+          <p>تحفة العمارة الطينية والزخارف الحضرمية الأصيلة وأحد أبرز القصور التراثية بالمدينة.</p>
+        </div>
+        <a href="https://www.google.com/maps/dir/?api=1&origin=16.051458,49.009028&destination=قصر+العشة+تريم&travelmode=driving" target="_blank" rel="noopener" class="nav-btn">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+          ابدأ الملاحة
+        </a>
+      </div>
+
+      <!-- بطاقة 5 -->
+      <div class="landmark-card">
+        <div>
+          <div class="landmark-top">
+            <div class="landmark-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <span class="landmark-time">3 دقائق • بالسيارة</span>
+          </div>
+          <h3>مستشفى تريم العام</h3>
+          <p>المرفق الصحي الحكومي الرئيسي لخدمات الطوارئ والرعاية الطبية على مدار الساعة.</p>
+        </div>
+        <a href="https://www.google.com/maps/dir/?api=1&origin=16.051458,49.009028&destination=مستشفى+تريم+العام&travelmode=driving" target="_blank" rel="noopener" class="nav-btn">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+          ابدأ الملاحة
+        </a>
+      </div>
+
+      <!-- بطاقة 6 -->
+      <div class="landmark-card">
+        <div>
+          <div class="landmark-top">
+            <div class="landmark-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+            </div>
+            <span class="landmark-time">30 دقيقة • 34.5 كم</span>
+          </div>
+          <h3>مطار سيئون الدولي</h3>
+          <p>بوابة السفر الجوية لوادي حضرموت، يسهل الوصول إليه مباشرة عبر الخط السريع.</p>
+        </div>
+        <a href="https://www.google.com/maps/dir/?api=1&origin=16.051458,49.009028&destination=مطار+سيئون+الدولي&travelmode=driving" target="_blank" rel="noopener" class="nav-btn">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+          ابدأ الملاحة
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
   <!-- قسم الموقع مع الخريطة التفاعلية -->
   <section class="pad" id="location">
     <div class="container location">
@@ -947,6 +1244,250 @@ function scrollGallery(direction) {
   const scrollAmount = 300; // مسافة التمرير عند النقر
   gallery.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
 }
+</script>
+<script>
+  function openNavPopup(url) {
+    const width = 820;
+    const height = 600;
+    const left = (window.screen.width - width) / 2;
+    const top = (window.screen.height - height) / 2;
+    const popup = window.open(
+      url,
+      'HappyLifeNavigation',
+      `width=${width},height=${height},top=${top},left=${left},resizable=yes,scrollbars=yes`
+    );
+    if (popup) {
+      popup.focus();
+      return false;
+    }
+    return true;
+  }
+</script>
+<script>
+  const enDictionary = {
+    // الهوية والقائمة العلوية والهيرو
+    "هابي لايف للشقق المفروشة": "Happy Life Furnished Apartments",
+    "هابي لايف للشقق المفروشة - تريم": "Happy Life Furnished Apartments - Tarim",
+    "الرئيسية": "Home",
+    "عن هابي لايف": "About Us",
+    "المميزات": "Features",
+    "الصور": "Gallery",
+    "احجز الان": "Book Now",
+    "احجز الآن": "Book Now",
+    "الموقع": "Location",
+    "احجز إقامتك الآن": "Book Your Stay",
+    "راحتك تبدأ": "Your Comfort Starts",
+    "من هنا": "Here",
+    "راحتك تبدأ من هنا": "Your Comfort Starts Here",
+    "إقامة تجمع الراحة والخصوصية والأناقة، في مساحات مفروشة بعناية لتستمتع بإقامتك في قلب تريم": "A stay combining comfort, privacy, and elegance in thoughtfully furnished spaces in the heart of Tarim.",
+    "احجز أو استفسر الآن": "Book or Inquire Now",
+    "شاهد الشقق": "View Apartments",
+    "إقامة مرنة": "Flexible Stay",
+    "يومية، أسبوعية أو شهرية": "Daily, weekly, or monthly",
+    "تجهيزات عصرية": "Modern Furnishings",
+    "أثاث نظيف وتفاصيل مريحة": "Clean furniture & cozy details",
+    "خصوصية وهدوء": "Privacy & Calm",
+    "مساحتك الخاصة بكل أمان": "Your own safe, private space",
+
+    // قسم عن هابي لايف
+    "أهلاً بك في هابي لايف": "Welcome to Happy Life",
+    "أكثر من مجرد مكان للإقامة...": "More Than Just a Place to Stay...",
+    "مساحة تشبه راحتك": "A Space That Feels Like Home",
+    "لأن راحتك هي أولويتنا في هابي لايف للشقق المفروشة بتريم، نصنع لك تجربة إقامة استثنائية تجمع بين فخامة التصميم العصري والخصوصية التامة. سواء كانت زيارتك للسياحة، العمل، أو للنقاهة والعلاج؛ نضعك في قلب الخدمات الحيوية بجوار مستوصف الغناء ومطعم نجد، لتنعم براحة بال تامة وتفاصيل فندقية تليق بك.": "Because your comfort is our priority at Happy Life Furnished Apartments in Tarim, we craft an exceptional stay combining modern luxury design and complete privacy. Whether you are visiting for tourism, business, or medical recovery, we place you at the heart of essential services right next to Al-Ghina Clinic and Najd Restaurant for total peace of mind and hotel-grade details.",
+    "بالقرب من مستوصف الغناء": "Near Al-Ghina Clinic",
+    "بالقرب من مطعم نجد": "Near Najd Restaurant",
+
+    // قسم الخدمات والمميزات
+    "نتميز بخدماتنا": "Distinguished By Our Services",
+    "هابي لايف... راحتكم في كل تفصيلة": "Happy Life... Your Comfort in Every Detail",
+    "نقدم لكم باقة من الخدمات والمرافق المصممة لتجعل إقامتكم أكثر راحة ورفاهية": "We offer a range of services and amenities designed to make your stay more comfortable and luxurious.",
+    "غرف مريحة": "Comfortable Rooms",
+    "غرف مصممة بعناية، تجمع بين الأناقة والنظافة وراحة الأسرّة، لتمنحكم إقامة هادئة ومريحة": "Thoughtfully designed rooms combining elegance, cleanliness, and comfortable beds for a peaceful stay.",
+    "ديوان ضيافة": "Hospitality Majlis (Diwan)",
+    "أجواء ممتعة ومساحة أنيقة للقاءات والضيافة والاجتماعات متاحة للحجز للأفراد والشباب والمؤسسات.": "A welcoming atmosphere and elegant space for gatherings, hospitality, and meetings, available for individuals, youth, and organizations.",
+    "حمام بخار وجاكوزي": "Steam Bath & Jacuzzi",
+    "استمتعوا بلحظات من الاسترخاء وتجديد النشاط واضافة لمسة من الاستجمام.": "Enjoy moments of relaxation, rejuvenation, and a touch of wellness.",
+    "انترنت مجاني": "Free Wi-Fi",
+    "تجهيزات ترفيهية حديثة وأنترنت مجاني وشاشات متصلة بالشبكة لمتعة مشاهدة أكبر.": "Modern entertainment setups, free Wi-Fi, and smart TVs for an enhanced viewing experience.",
+    "بقالة وكفتيريا": "Grocery & Cafeteria",
+    "احتياجاتكم اليومية ومأكولاتكم الخفيفة بالقرب منكم.": "Your daily essentials and light snacks right next door.",
+    "موقف سيارات خاص": "Private Parking",
+    "موقف آمن لسيارتكم برسوم رمزية.": "Secure parking space for your vehicle for a nominal fee.",
+    "غرف VIP": "VIP Rooms",
+    "مساحات راقية تجمع بين رفاهية التصميم وراحة الإقامة وخصوصية تليق بكم.": "Upscale spaces blending luxurious design, comfort, and privacy tailored to you.",
+
+    // قسم الصور والمعرض
+    "جولة مصورة (اضغط للتكبير)": "Photo Tour (Click to Enlarge)",
+    "مساحات صُممت لتُشعرك بالراحة": "Spaces Designed to Make You Feel at Ease",
+    "زوايا إضافية من الشقق": "More Angles of the Apartments",
+    "استخدم الأسهم أو اسحب للمزيد": "Use arrows or swipe for more",
+
+    // نموذج الحجز السريع
+    "حجز سريع ومباشر": "Fast & Direct Booking",
+    "حدد تفاصيل إقامتك وسنرد": "Set Your Stay Details & We'll Reply",
+    "عليك فوراً": "To You Instantly",
+    "اختر موعد الوصول ومدة الإقامة، وسيتم تحويل طلبك مباشرة إلى واتساب الإدارة لتأكيد التوافر والأسعار.": "Select your check-in date and duration of stay, and your request will be sent directly to management's WhatsApp to confirm availability and rates.",
+    "تاريخ الوصول المتوقع": "Expected Check-in Date",
+    "مدة الإقامة": "Duration of Stay",
+    "ليلة واحدة": "1 Night",
+    "ليلتان": "2 Nights",
+    "3 إلى 5 ليالٍ": "3 to 5 Nights",
+    "أسبوع": "1 Week",
+    "أسبوع واحد": "1 Week",
+    "أسبوعين": "2 Weeks",
+    "شهر أو أكثر": "1 Month or More",
+    "نوع الإقامة": "Accommodation Type",
+    "شقة عائلية متكاملة": "Full Family Apartment",
+    "جناح": "Suite",
+    "غرفة VIP": "VIP Room",
+    "ديوان": "Diwan (Majlis)",
+    "حمام بخاري جاكوزي (مع غرفة VIP أو شقة)": "Steam Bath & Jacuzzi (with VIP Room or Apartment)",
+    "عدد النزلاء": "Number of Guests",
+    "شخص واحد": "1 Guest",
+    "شخصان": "2 Guests",
+    "عائلة (3 - 5 أشخاص)": "Family (3 - 5 Guests)",
+    "أكثر من 5 أشخاص(الديوان)": "More than 5 Guests (Diwan)",
+    "إرسال طلب الحجز عبر واتساب": "Send Booking Request via WhatsApp",
+
+    // دليل المعالم القريبة والمسافات
+    "موقع استراتيجي في قلب تريم": "Strategic Location in the Heart of Tarim",
+    "دليل المعالم القريبة والمسافات": "Nearby Landmarks & Distances Guide",
+    "انطلق بسهولة من موقعنا في الخط الدائري الدولي إلى أبرز المعالم التاريخية والمرافق الحيوية في تريم ووادي حضرموت": "Easily reach Tarim's top historical landmarks and essential services from our International Ring Road location.",
+    "انطلق بسهولة من موقعنا في الخط الدائري إلى أبرز المعالم التاريخية والمرافق الحيوية في تريم ووادي حضرموت": "Easily reach Tarim's top historical landmarks and essential services from our Ring Road location.",
+    "دقيقة واحدة • سيراً": "1 min • Walk",
+    "مستوصف الغناء ومطعم نجد": "Al-Ghina Clinic & Najd Restaurant",
+    "خدمات طبية ومطاعم متكاملة ملاصقة لمبنى الشقق لتلبية احتياجاتك اليومية فوراً.": "Medical services and restaurants right next to the building for your daily needs.",
+    "3 دقائق • بالسيارة": "3 mins • Drive",
+    "4 دقائق • بالسيارة": "4 mins • Drive",
+    "سوق تريم المركزي": "Tarim Central Market",
+    "الوجهة الرئيسية للتسوق، الصرافة، والمستلزمات العائلية والتجارية في وسط المدينة.": "The main hub for shopping, currency exchange, and family essentials downtown.",
+    "5 دقائق • بالسيارة": "5 mins • Drive",
+    "جامع المحضار التاريخي": "Al-Muhdhar Historical Mosque",
+    "أشهر معالم تريم المعمارية بمنارته الطينية الشاهقة في قلب المدينة القديمة.": "Tarim's iconic architectural landmark with its towering mud-brick minaret in the old city.",
+    "6 دقائق • بالسيارة": "6 mins • Drive",
+    "قصر العشة التاريخي": "Al-Ushah Historical Palace",
+    "تحفة العمارة الطينية والزخارف الحضرمية الأصيلة وأحد أبرز القصور التراثية بالمدينة.": "A masterpiece of mud-brick architecture and authentic Hadhrami heritage.",
+    "مستشفى تريم العام": "Tarim General Hospital",
+    "المرفق الصحي الحكومي الرئيسي لخدمات الطوارئ والرعاية الطبية على مدار الساعة.": "The main public hospital providing 24/7 emergency and medical care.",
+    "30 دقيقة • 34.5 كم": "30 mins • 34.5 km",
+    "مطار سيئون الدولي": "Seiyun International Airport",
+    "بوابة السفر الجوية لوادي حضرموت، يسهل الوصول إليه مباشرة عبر الخط السريع.": "Wadi Hadhramaut's air travel gateway, easily accessible via the main highway.",
+    "ابدأ الملاحة": "Start Navigation",
+
+    // الموقع والخريطة
+    "نستقبلك في": "We Welcome You In",
+    "حضرموت - تريم": "Hadhramaut - Tarim",
+    "الخط الدائري - بجانب مستوصف الغناء": "Ring Road - Next to Al-Ghina Clinic",
+    "موقع مميز يسهل الوصول إليه وقريب من الخدمات الحيوية في مدينة تريم. تواصل معنا لإرسال الموقع الدقيق (GPS) مباشرة إلى هاتفك.": "Prime, easily accessible location close to key services in Tarim. Contact us to receive the exact GPS pin on your phone.",
+    "اطلب إحداثيات الموقع عبر واتساب": "Request GPS Location via WhatsApp",
+
+    // الأسئلة الشائعة والفوتر
+    "هل لديك استفسار؟": "Have a Question?",
+    "إجابات سريعة قبل حجز إقامتك": "Quick Answers Before Booking Your Stay",
+    "نحن هنا لخدمتك على مدار الساعة": "We Are Here to Serve You 24/7",
+    "يمكنك تعبئة نموذج الحجز السريع أعلاه أو مراسلتنا مباشرة على واتساب الإدارة، وسنقوم بتأكيد توفر الشقة فوراً.": "Fill out the quick booking form above or message our management directly on WhatsApp for instant availability confirmation.",
+    "كيف أؤكد حجزي في هابي لايف؟": "How do I confirm my booking at Happy Life?",
+    "كيف أؤكد حجزي في هابي لايف": "How do I confirm my booking at Happy Life",
+    "هل تتوفر الإقامة لفترات قصيرة وطويلة؟": "Are short-term and long-term stays available?",
+    "نعم، نوفر خيارات مرنة تناسب الإقامة اليومية، الأسبوعية، وكذلك العقود الشهرية بأسعار مناسبة.": "Yes, we offer flexible options for daily, weekly, and monthly stays at competitive rates.",
+    "هل الشقق مناسبة للعائلات؟": "Are the apartments suitable for families?",
+    "بالتأكيد، تم تصميم الشقق مع مراعاة الخصوصية التامة والهدوء لتكون الخيار الأمثل للعائلات والزوار.": "Absolutely, the apartments are designed with complete privacy and tranquility in mind, making them ideal for families and visitors.",
+    "أين يقع مبنى هابي لايف بالتحديد في تريم؟": "Where exactly is Happy Life located in Tarim?",
+    "نتميز بموقع استراتيجي في قلب تريم، بجوار مستوصف الغناء ومطعم نجد مباشرة، مما يسهل الوصول للخدمات الطبية والمطاعم في دقائق معدودة.": "We are strategically located in the heart of Tarim, right next to Al-Ghina Clinic and Najd Restaurant, providing easy access to medical services and dining within minutes.",
+    "خطوتك التالية تبدأ برسالة": "Your Next Step Starts With a Message",
+    "جاهز لتجربة إقامة مريحة في تريم؟": "Ready to Experience a Comfortable Stay in Tarim?",
+    "فريق هابي لايف يسعد باستقبال استفساراتكم وحجوزاتكم في أي وقت.": "The Happy Life team is delighted to receive your inquiries and bookings at any time.",
+    "تواصل مباشرة عبر واتساب": "Contact Directly via WhatsApp",
+    "HAPPY LIFE · هابي لايف": "HAPPY LIFE",
+    "راحتك تبدأ من هنا · تريم، حضرموت": "Your Comfort Starts Here · Tarim, Hadhramaut",
+    "جميع الحقوق محفوظة": "All Rights Reserved",
+    "واتساب": "WhatsApp"
+  };
+
+  function normalizeArabic(text) {
+    return text
+      .replace(/[\u0640\u064B-\u065F\u0670]/g, '') // إزالة التطويل والحركات (الشدة والفتحة وغيرها)
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ؤ/g, 'و')
+      .replace(/ئ/g, 'ي')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  const normalizedDictionary = {};
+  for (const [ar, en] of Object.entries(enDictionary)) {
+    normalizedDictionary[normalizeArabic(ar)] = en;
+  }
+
+  const originalArabicNodes = new WeakMap();
+  const originalPlaceholders = new WeakMap();
+  let currentLang = localStorage.getItem('happylife_lang') || 'ar';
+
+  function translateText(rawText) {
+    const clean = normalizeArabic(rawText);
+    if (!clean) return null;
+    if (normalizedDictionary[clean]) return normalizedDictionary[clean];
+
+    const match = clean.match(/^([←→↓+•\s]*)(.+?)([←→↓+•؟?\s]*)$/);
+    if (match) {
+      const core = normalizeArabic(match[2]);
+      if (normalizedDictionary[core]) {
+        const lead = match[1].replace('←', '→');
+        const tail = match[3].replace('←', '→').replace('؟', '?');
+        return lead + normalizedDictionary[core] + tail;
+      }
+    }
+    return null;
+  }
+
+  function applyLanguage(lang) {
+    const html = document.documentElement;
+    html.lang = lang;
+    html.dir = lang === 'en' ? 'ltr' : 'rtl';
+
+    const btnText = document.getElementById('langBtnText');
+    if (btnText) btnText.textContent = lang === 'en' ? 'عربي' : 'EN';
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.parentElement || ['SCRIPT', 'STYLE'].includes(node.parentElement.tagName)) continue;
+      if (!originalArabicNodes.has(node)) {
+        originalArabicNodes.set(node, node.nodeValue);
+      }
+      const orig = originalArabicNodes.get(node);
+      if (lang === 'en') {
+        const translated = translateText(orig);
+        if (translated) node.nodeValue = orig.replace(orig.trim(), translated);
+      } else {
+        node.nodeValue = orig;
+      }
+    }
+
+    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+      if (!originalPlaceholders.has(el)) {
+        originalPlaceholders.set(el, el.getAttribute('placeholder'));
+      }
+      const origPh = originalPlaceholders.get(el);
+      if (lang === 'en') {
+        const translatedPh = translateText(origPh);
+        if (translatedPh) el.setAttribute('placeholder', translatedPh);
+      } else {
+        el.setAttribute('placeholder', origPh);
+      }
+    });
+
+    currentLang = lang;
+    localStorage.setItem('happylife_lang', lang);
+  }
+
+  function toggleSiteLanguage() {
+    applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (currentLang === 'en') applyLanguage('en');
+  });
 </script>
 </body>
 </html>
